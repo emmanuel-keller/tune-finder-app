@@ -92,18 +92,6 @@
       "Privacy first": "Privacidad ante todo",
     },
     fr: {
-      Features: "Fonctionnalités",
-      "How to use": "Mode d’emploi",
-      Support: "Assistance",
-      "Get the app": "Télécharger",
-      "Your songbook, searchable": "Votre bibliothèque, consultable",
-      "Find the tune. Play the music.": "Trouvez le morceau. Jouez la musique.",
-      "TuneFinder puts every tune in your own lead-sheet books at your fingertips, then takes you straight to the right PDF page.":
-        "TuneFinder retrouve chaque morceau dans vos propres recueils et ouvre directement la bonne page du PDF.",
-      "Download TuneFinder": "Télécharger TuneFinder",
-      "See how it works": "Voir comment ça marche",
-      "Available for iPhone, iPad and Android":
-        "Disponible sur iPhone, iPad et Android",
       "Made for the bandstand": "Pensée pour la scène",
       "Less searching. More playing.": "Moins chercher. Plus jouer.",
       "Build a library around the books you use, keep your setlists close, and find a lead sheet before the count-in.":
@@ -128,9 +116,6 @@
       "Set it up": "Configuration",
       "How it behaves": "Fonctionnement",
       "Good to know:": "Bon à savoir :",
-      "Your next tune is already in the book.":
-        "Votre prochain morceau est déjà dans le recueil.",
-      "Get it on": "Disponible sur",
       Android: "Android",
       "Support & feedback": "Assistance et avis",
       "Privacy first": "Confidentialité avant tout",
@@ -407,8 +392,6 @@
       ],
       syncScope:
         "Bon à savoir : TuneFinder reste local et fonctionne sans iCloud. La version Android utilise un système distinct ; les bibliothèques ne seront pas transférées entre iOS et Android.",
-      download:
-        "Téléchargez TuneFinder pour utiliser plus facilement votre propre bibliothèque.",
       support:
         "Besoin d’aide ou envie de partager une idée ? Contactez l’assistance TuneFinder.",
       privacy:
@@ -615,8 +598,9 @@
   setAll(".sync-card:first-child .instruction-list li", details.syncSetup);
   setAll(".sync-card:last-child .check-list li", details.syncBehavior);
   document.querySelector(".sync-scope").textContent = details.syncScope;
-  document.querySelector(".download-panel p:last-child").textContent =
-    details.download;
+  if (details.download) {
+    document.querySelector(".download-panel p:last-child").textContent = details.download;
+  }
   document.querySelector(
     ".support-card:first-child p"
   ).innerHTML = `${details.support} <a href="mailto:contact@tunefinder.app">contact@tunefinder.app</a>`;

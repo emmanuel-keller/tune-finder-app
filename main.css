@@ -707,3 +707,10 @@ h1 {
     font-size: 32px;
   }
 }
+
+@media (max-width: 380px) {
+  html[lang="fr"] .site-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
